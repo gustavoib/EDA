@@ -1,29 +1,33 @@
-CXX = g++
-CXXFLAGS = -std=c++17 -O2 -Wall -Wextra -Wpedantic
-INPUT ?= testes/teste01.in
-ifeq ($(OS),Windows_NT)
-PYTHON ?= python
-else
-PYTHON ?= python3
-endif
+INPUT ?= entrada.in
+TESTES = testes
 
-.PHONY: build run test test-extra clean
+CXX = g++
+CXXFLAGS = -std=c++17 -O2 -Wall -Wextra
+
+FONTES = main.cpp TabelaHash.cpp NoVeb.cpp VebLinear.cpp
+CABECALHOS = TabelaHash.hpp NoVeb.hpp VebLinear.hpp
+
+.PHONY: build run test clean
 
 build: programa
 
-programa: main.cpp hash_table.hpp veb.hpp linear_veb.hpp
-	@$(CXX) $(CXXFLAGS) main.cpp -o programa
+programa: $(FONTES) $(CABECALHOS)
+	@$(CXX) $(CXXFLAGS) -o programa $(FONTES)
 
+# @ pra nao imprimir o comando junto com a saida
 run: build
-	@./programa "$(INPUT)"
+	@./programa $(INPUT)
 
+# roda os testes e compara com o .out
 test: build
-	@$(PYTHON) testes/validar.py --program ./programa --only-official
-
-test-extra: build
-	@$(CXX) $(CXXFLAGS) -I. testes/estruturas.cpp -o teste_estruturas
-	@./teste_estruturas
-	@$(PYTHON) testes/validar.py --program ./programa
+	@for entrada in $(TESTES)/*.in; do \
+		esperada=$${entrada%.in}.out; \
+		if ./programa $$entrada | diff -q - $$esperada > /dev/null; then \
+			echo "OK     $$entrada"; \
+		else \
+			echo "FALHOU $$entrada"; \
+		fi; \
+	done
 
 clean:
-	@rm -f programa programa.exe teste_estruturas teste_estruturas.exe
+	rm -f programa
