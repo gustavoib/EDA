@@ -2,7 +2,9 @@
 
 ## Equipe
 
-Bruna Gomes Carneiro (537993) Diego Caracas Mendes (542564) João Gustavo Irineu Braga (538609)
+Bruna Gomes Carneiro (537993) 
+Diego Caracas Mendes (542564) 
+João Gustavo Irineu Braga (538609)
 
 ## Descrição
 
